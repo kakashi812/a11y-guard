@@ -1,0 +1,32 @@
+# Planning notes and personal explainers (not part of the submission)
+plans/
+slides/
+
+# Local agent tooling
+.agents/
+.claude/
+skills-lock.json
+
+# Secrets and local config
+.env
+*.env
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+dist/
+
+# Robot run output
+reports/
+
+# Agent instructions (kept local)
+CLAUDE.md
+
+# a11y-guard local state
+.a11y-guard/

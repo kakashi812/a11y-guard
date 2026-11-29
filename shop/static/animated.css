@@ -1,0 +1,41 @@
+/* Version B (animated): the "prettier" checkout. Planted bugs are marked BUG. */
+body.v-animated { background: linear-gradient(135deg, #fde8d7, #f6d1e4); min-height: 100vh; }
+body.v-animated main { max-width: none; display: flex; justify-content: center; }
+
+/* BUG (visual): fixed width -> horizontal scrolling on phones and at 200% zoom. */
+.card { width: 520px; flex: none; background: #fff; border-radius: 22px; padding: 28px; box-shadow: 0 18px 40px rgba(120, 60, 80, .18); }
+
+/* BUG (keyboard): focus outlines removed everywhere, with no replacement. */
+.v-animated *:focus { outline: none; }
+
+.card-top { display: flex; justify-content: space-between; align-items: center; }
+.card-top h1 { margin: 0; font-size: 1.6rem; }
+.icon-btn { background: none; border: 0; cursor: pointer; fill: #e9a1b9; }
+.icon-btn.on { fill: #d63f73; }
+
+.product { display: flex; gap: 14px; align-items: center; margin: 18px 0; }
+.thumb { width: 64px; height: 64px; border-radius: 14px; background: linear-gradient(135deg, #c98b5a, #7a4a2b); }
+.product-name { margin: 0; font-weight: 600; }
+.price { margin: 0; color: #7a6b73; }
+
+.float { display: block; margin-bottom: 12px; font-weight: 400; }
+.float span { display: block; font-size: .8rem; color: #9a8f95; }
+.float input, .promo { border: 1px solid #eee; border-radius: 12px; padding: 12px; width: 100%; font: inherit; }
+
+/* BUG (forms): an error is only a red border. No text, no aria-invalid. */
+.bad input, .dropdown.bad { border-color: #ff6b6b !important; }
+
+.dropdown { position: relative; border: 1px solid #eee; border-radius: 12px; padding: 12px; margin-bottom: 12px; cursor: pointer; }
+.dd-list { position: absolute; left: 0; right: 0; top: 100%; margin: 4px 0 0; padding: 6px; list-style: none;
+           background: #fff; border-radius: 12px; box-shadow: 0 10px 24px rgba(0,0,0,.12); z-index: 2; }
+.dd-list li { padding: 10px; border-radius: 8px; }
+.dd-list li:hover { background: #fbeef3; }
+.promo { margin-bottom: 16px; }
+
+/* BUG (code): white text on a light peach button, about 1.5:1 contrast. */
+.buy { width: 100%; padding: 14px; font: inherit; font-weight: 700; color: #fff; background: #f7b58a;
+       border: 0; border-radius: 999px; cursor: pointer; }
+
+/* BUG (motion): endless pulse; the reduced-motion rule in shop.css is overridden. */
+.v-animated .buy.pulse { animation: pulse 1.6s ease-in-out infinite !important; }
+@keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.04); } }

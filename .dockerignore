@@ -1,0 +1,15 @@
+.git
+.venv
+venv
+__pycache__
+*.py[cod]
+*.egg-info
+.env
+.a11y-guard
+reports
+plans
+slides
+docs
+.agents
+.claude
+CLAUDE.md

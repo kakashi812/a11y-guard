@@ -1,0 +1,28 @@
+/* Shared, plain styles. Version A (control) uses only this file. */
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.5 system-ui, sans-serif; color: #1b1b1b; background: #fff; }
+main { max-width: 34rem; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+.site-header, .site-footer { padding: 0.75rem 1rem; background: #f3f3f3; }
+.site-footer { margin-top: 2rem; font-size: 0.875rem; }
+.logo { margin: 0; font-weight: 700; }
+
+.skip-link { position: absolute; left: -999px; top: 0.5rem; background: #fff; padding: 0.5rem; }
+.skip-link:focus { left: 0.5rem; }
+
+:focus-visible { outline: 3px solid #0b57d0; outline-offset: 2px; }
+
+.field { margin: 0 0 1rem; }
+label { display: block; font-weight: 600; margin-bottom: 0.25rem; }
+input, select { width: 100%; padding: 0.6rem; font: inherit; border: 2px solid #595959; border-radius: 4px; }
+[aria-invalid="true"] { border-color: #b00020; }
+.error { color: #b00020; margin: 0.25rem 0 0; font-weight: 600; }
+.error-summary { border: 3px solid #b00020; padding: 0.5rem 1rem; margin-bottom: 1rem; }
+.error-summary h2 { margin: 0.25rem 0; font-size: 1.1rem; }
+
+.buy { width: 100%; padding: 0.8rem; font: inherit; font-weight: 700; color: #fff; background: #1f6f43;
+       border: 2px solid #1f6f43; border-radius: 4px; cursor: pointer; }
+.buy:hover { background: #17573a; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

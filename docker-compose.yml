@@ -1,0 +1,69 @@
+# One command for the whole demo: self-hosted Flagsmith + the demo shop.
+#
+#   docker compose up -d                 # Flagsmith :8000, shop :3000, bootstrap writes .env
+#   docker compose run --rm guard setup  # flag, metrics, experiment
+#   docker compose run --rm guard robots # robot testers check both versions
+#   docker compose run --rm guard watch --once
+#   docker compose run --rm guard report --html reports/report.html
+#
+# Round 2 (the fixed version): SHOP_ANIMATED_FIXED=1 docker compose up -d --force-recreate shop
+# then `docker compose run --rm guard setup --reset`.
+
+name: a11y-guard
+
+include:
+  - path: infra/flagsmith/docker-compose.yml
+
+services:
+  # Creates the admin user, organisation, project, environment, warehouse connection
+  # and API key, then writes .env on the host. Safe to run again.
+  bootstrap:
+    image: python:3.13-slim
+    working_dir: /app
+    volumes:
+      - .:/app
+    command:
+      - sh
+      - -c
+      - >-
+        pip install --quiet --disable-pip-version-check requests &&
+        python scripts/bootstrap_flagsmith.py
+        --url http://flagsmith:8000
+        --write-url http://localhost:8000
+    depends_on:
+      flagsmith:
+        condition: service_started
+    restart: "no"
+
+  shop:
+    build:
+      context: .
+      dockerfile: shop/Dockerfile
+    ports:
+      - "3000:3000"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      FLAGSMITH_URL: http://flagsmith:8000
+      SHOP_ANIMATED_FIXED: ${SHOP_ANIMATED_FIXED:-0}
+    depends_on:
+      bootstrap:
+        condition: service_completed_successfully
+    restart: unless-stopped
+
+  # Not started by `docker compose up`: use `docker compose run --rm guard <command>`.
+  guard:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    profiles: ["tools"]
+    working_dir: /app
+    volumes:
+      - .:/app
+    environment:
+      FLAGSMITH_URL: http://flagsmith:8000
+      SITE_URL: http://shop:3000/checkout
+    depends_on:
+      shop:
+        condition: service_started

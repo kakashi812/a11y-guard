@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{#
+  Version B, "animated": looks nicer, but has planted accessibility bugs, one group per a11y-guard check area.
+    code      low-contrast Buy button, unnamed icon button, promo input with placeholder but no label
+    keyboard  custom shipping dropdown that only opens on mouse click; focus outlines removed
+    visual    fixed-width card -> horizontal scrolling on narrow screens / 200% zoom
+    motion    endless pulsing Buy button that ignores "reduce motion"
+    forms     errors shown only as a red border: no text, no aria-invalid
+#}
+{% block head %}<link rel="stylesheet" href="/static/animated.css">{% endblock %}
+{% block body_class %}v-animated{% endblock %}
+{% block main %}
+<div class="card">
+  <div class="card-top">
+    <h1>Almost yours ☕</h1>
+    <button type="button" class="icon-btn" onclick="this.classList.toggle('on')">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9z"/></svg>
+    </button>
+  </div>
+
+  <div class="product">
+    <div class="thumb" aria-hidden="true"></div>
+    <div>
+      <p class="product-name">{{ product.name }}</p>
+      <p class="price">{{ product.price }}</p>
+    </div>
+  </div>
+
+  <form method="post" action="/checkout" novalidate>
+    <input type="hidden" name="uid" value="{{ uid }}">
+
+    <label class="float {% if errors.name %}bad{% endif %}">
+      <span>Full name</span>
+      <input name="name" autocomplete="name" value="{{ values.name }}">
+    </label>
+
+    <label class="float {% if errors.email %}bad{% endif %}">
+      <span>Email</span>
+      <input name="email" type="email" autocomplete="email" value="{{ values.email }}">
+    </label>
+
+    <div class="dropdown {% if errors.shipping %}bad{% endif %}" tabindex="0" id="ship-dd">
+      <div class="dd-current">{{ shipping[values.shipping] if values.shipping in shipping else "Choose shipping" }}</div>
+      <ul class="dd-list" hidden>
+        {% for key, label in shipping.items() %}
+        <li data-value="{{ key }}">{{ label }}</li>
+        {% endfor %}
+      </ul>
+      <input type="hidden" name="shipping" id="ship-value" value="{{ values.shipping }}">
+    </div>
+
+    <label class="float {% if errors.card %}bad{% endif %}">
+      <span>Card number</span>
+      <input name="card" inputmode="numeric" autocomplete="cc-number" value="{{ values.card }}">
+    </label>
+
+    <input class="promo" name="promo" placeholder="Promo code (optional)">
+
+    <button type="submit" class="buy pulse">Buy now</button>
+  </form>
+</div>
+{% endblock %}
+{% block scripts %}<script src="/static/animated.js"></script>{% endblock %}

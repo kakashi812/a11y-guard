@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{#
+  Version B after the accessibility fixes (round 2). Same look as checkout_animated.html, but:
+    code      Buy button contrast fixed, icon button has a name, promo input has a label
+    keyboard  a real <select> styled like the dropdown; visible focus outlines
+    visual    fluid width (max-width instead of width)
+    motion    pulse disabled under "reduce motion"
+    forms     error text linked to each field, aria-invalid, error summary
+#}
+{% block head %}
+<link rel="stylesheet" href="/static/animated.css">
+<link rel="stylesheet" href="/static/animated_fixed.css">
+{% endblock %}
+{% block body_class %}v-animated v-fixed{% endblock %}
+{% block main %}
+<div class="card">
+  <div class="card-top">
+    <h1>Almost yours ☕</h1>
+    <button type="button" class="icon-btn" aria-label="Save for later" aria-pressed="false"
+      onclick="this.classList.toggle('on'); this.setAttribute('aria-pressed', this.classList.contains('on'))">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9z"/></svg>
+    </button>
+  </div>
+
+  <div class="product">
+    <div class="thumb" aria-hidden="true"></div>
+    <div>
+      <p class="product-name">{{ product.name }}</p>
+      <p class="price">{{ product.price }}</p>
+    </div>
+  </div>
+
+  {% if errors %}
+  <div class="error-summary" role="alert" tabindex="-1" id="error-summary">
+    <h2>Please fix {{ errors|length }} thing{{ "s" if errors|length > 1 }}</h2>
+    <ul>
+      {% for field, message in errors.items() %}<li><a href="#{{ field }}">{{ message }}</a></li>{% endfor %}
+    </ul>
+  </div>
+  {% endif %}
+
+  <form method="post" action="/checkout" novalidate>
+    <input type="hidden" name="uid" value="{{ uid }}">
+
+    {% for field, label, type, ac in [
+        ("name", "Full name", "text", "name"),
+        ("email", "Email", "email", "email"),
+        ("card", "Card number", "text", "cc-number")] %}
+    {% if field == "card" %}
+    <div class="float">
+      <label for="shipping"><span>Shipping</span></label>
+      <select id="shipping" name="shipping" class="dd-select"
+        {% if errors.shipping %}aria-invalid="true" aria-describedby="shipping-error"{% endif %}>
+        <option value="">Choose shipping</option>
+        {% for key, text in shipping.items() %}
+        <option value="{{ key }}" {% if values.shipping == key %}selected{% endif %}>{{ text }}</option>
+        {% endfor %}
+      </select>
+      {% if errors.shipping %}<p class="error" id="shipping-error">{{ errors.shipping }}</p>{% endif %}
+    </div>
+    {% endif %}
+    <div class="float">
+      <label for="{{ field }}"><span>{{ label }}</span></label>
+      <input id="{{ field }}" name="{{ field }}" type="{{ type }}" autocomplete="{{ ac }}" value="{{ values[field] }}"
+        {% if field == "card" %}inputmode="numeric"{% endif %}
+        {% if errors[field] %}aria-invalid="true" aria-describedby="{{ field }}-error"{% endif %}>
+      {% if errors[field] %}<p class="error" id="{{ field }}-error">{{ errors[field] }}</p>{% endif %}
+    </div>
+    {% endfor %}
+
+    <div class="float">
+      <label for="promo"><span>Promo code (optional)</span></label>
+      <input id="promo" name="promo" class="promo">
+    </div>
+
+    <button type="submit" class="buy pulse">Buy now</button>
+  </form>
+</div>
+{% endblock %}
+{% block scripts %}
+{% if errors %}<script>document.getElementById('error-summary').focus();</script>{% endif %}
+{% endblock %}

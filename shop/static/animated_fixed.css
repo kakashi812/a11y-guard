@@ -1,0 +1,27 @@
+/* Fixes on top of animated.css (version B, round 2). */
+
+/* visual: fluid card instead of a fixed 520px */
+.v-fixed .card { width: auto; max-width: 520px; flex: 1 1 auto; min-width: 0; }
+
+/* keyboard: visible focus again */
+.v-fixed *:focus-visible { outline: 3px solid #8a1f4a; outline-offset: 2px; }
+
+/* code: readable labels and a high-contrast Buy button */
+.v-fixed .float span { color: #5c4f56; }
+.v-fixed .price { color: #5c4f56; }
+.v-fixed .icon-btn { fill: #b0305e; }
+.v-fixed .buy { background: #8a1f4a; color: #fff; }
+
+/* keyboard: a real <select>, styled like the old custom dropdown */
+.v-fixed .dd-select { width: 100%; padding: 12px; border: 1px solid #b9aab2; border-radius: 12px; font: inherit; background: #fff; }
+.v-fixed .float input, .v-fixed .promo { border-color: #b9aab2; }
+
+/* forms: real error text */
+.v-fixed .error { color: #a1002b; font-weight: 600; margin: 4px 0 0; }
+.v-fixed [aria-invalid="true"] { border-color: #a1002b !important; }
+.v-fixed .error-summary { border: 2px solid #a1002b; border-radius: 12px; padding: 8px 14px; margin-bottom: 12px; }
+
+/* motion: respect "reduce motion" */
+@media (prefers-reduced-motion: reduce) {
+  .v-fixed .buy.pulse { animation: none !important; }
+}

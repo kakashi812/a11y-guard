@@ -1,0 +1,27 @@
+# a11y-guard config for the demo shop. ${VARS} come from the environment or .env.
+flagsmith:
+  url: ${FLAGSMITH_URL}
+  environment_key: ${FLAGSMITH_ENV_KEY}
+  api_key: ${FLAGSMITH_API_KEY}
+
+experiment:
+  flag: checkout_design
+  variants: [animated]            # "control" is the flag's own value
+  name: Animated checkout
+  hypothesis: >-
+    The animated checkout increases purchases without making accessibility worse.
+  primary_metric:
+    name: Checkout completed
+    event: checkout_completed
+
+site:
+  url: ${SITE_URL:-http://localhost:3000/checkout}
+  identity_param: user            # robots visit <url>?user=<robot id>
+  # identity_cookie: uid          # or: robots set this cookie to their ID (no code change for most sites)
+
+robots:
+  count: 120
+  concurrency: 6
+  settings: [desktop, phone, zoom-200, reflow-320, reduced-motion, forced-colors]
+  areas: [code, keyboard, visual, motion, forms]
+  keyboard_goal: "button[type=submit]"

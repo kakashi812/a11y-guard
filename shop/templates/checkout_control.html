@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block body_class %}v-control{% endblock %}
+{% block main %}
+<h1>Checkout</h1>
+
+<section class="summary" aria-labelledby="summary-heading">
+  <h2 id="summary-heading">Your order</h2>
+  <p>{{ product.name }} — <strong>{{ product.price }}</strong></p>
+</section>
+
+{% if errors %}
+<div class="error-summary" role="alert" tabindex="-1" id="error-summary">
+  <h2>There is a problem</h2>
+  <ul>
+    {% for field, message in errors.items() %}
+    <li><a href="#{{ field }}">{{ message }}</a></li>
+    {% endfor %}
+  </ul>
+</div>
+{% endif %}
+
+<form method="post" action="/checkout" novalidate>
+  <input type="hidden" name="uid" value="{{ uid }}">
+
+  <div class="field">
+    <label for="name">Full name</label>
+    <input id="name" name="name" autocomplete="name" value="{{ values.name }}"
+      {% if errors.name %}aria-invalid="true" aria-describedby="name-error"{% endif %}>
+    {% if errors.name %}<p class="error" id="name-error">Error: {{ errors.name }}</p>{% endif %}
+  </div>
+
+  <div class="field">
+    <label for="email">Email</label>
+    <input id="email" name="email" type="email" autocomplete="email" value="{{ values.email }}"
+      {% if errors.email %}aria-invalid="true" aria-describedby="email-error"{% endif %}>
+    {% if errors.email %}<p class="error" id="email-error">Error: {{ errors.email }}</p>{% endif %}
+  </div>
+
+  <div class="field">
+    <label for="shipping">Shipping</label>
+    <select id="shipping" name="shipping"
+      {% if errors.shipping %}aria-invalid="true" aria-describedby="shipping-error"{% endif %}>
+      <option value="">Choose…</option>
+      {% for key, label in shipping.items() %}
+      <option value="{{ key }}" {% if values.shipping == key %}selected{% endif %}>{{ label }}</option>
+      {% endfor %}
+    </select>
+    {% if errors.shipping %}<p class="error" id="shipping-error">Error: {{ errors.shipping }}</p>{% endif %}
+  </div>
+
+  <div class="field">
+    <label for="card">Card number</label>
+    <input id="card" name="card" inputmode="numeric" autocomplete="cc-number" value="{{ values.card }}"
+      {% if errors.card %}aria-invalid="true" aria-describedby="card-error"{% endif %}>
+    {% if errors.card %}<p class="error" id="card-error">Error: {{ errors.card }}</p>{% endif %}
+  </div>
+
+  <button type="submit" class="buy">Buy now</button>
+</form>
+{% endblock %}
+{% block scripts %}
+{% if errors %}<script>document.getElementById('error-summary').focus();</script>{% endif %}
+{% endblock %}

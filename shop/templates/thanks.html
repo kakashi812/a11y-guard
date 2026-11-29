@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Order confirmed — Brew &amp; Co.{% endblock %}
+{% block main %}
+<h1>Thank you{% if name %}, {{ name }}{% endif %}!</h1>
+<p>Your {{ product.name }} is on its way. (This is a demo; nothing was charged.)</p>
+<p><a href="/checkout">Back to the shop</a></p>
+{% endblock %}
