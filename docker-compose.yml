@@ -52,7 +52,7 @@ services:
         condition: service_completed_successfully
     restart: unless-stopped
 
-  # Not started by `docker compose up`: use `docker compose run --rm guard <command>`.
+  # Not started by `docker compose up`: use `docker compose --profile tools run --rm guard <command>`.
   guard:
     build:
       context: .

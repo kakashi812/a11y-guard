@@ -84,11 +84,11 @@ experiment-events warehouse connection and an API key, then writes them to `.env
 Then run the guard inside the same network:
 
 ```bash
-docker compose run --rm guard check-config   # config + Flagsmith reachable
-docker compose run --rm guard setup          # flag, metrics, experiment → started
-docker compose run --rm guard robots         # 120 robot testers check both versions
-docker compose run --rm guard watch --once   # decide: pause, roll out, or keep collecting
-docker compose run --rm guard report --html reports/report.html
+docker compose --profile tools run --rm guard check-config   # config + Flagsmith reachable
+docker compose --profile tools run --rm guard setup          # flag, metrics, experiment → started
+docker compose --profile tools run --rm guard robots         # 120 robot testers check both versions
+docker compose --profile tools run --rm guard watch --once   # decide: pause, roll out, or keep collecting
+docker compose --profile tools run --rm guard report --html reports/report.html
 ```
 
 Open the shop at <http://localhost:3000/checkout?user=alice> and Flagsmith at
@@ -98,9 +98,9 @@ Open the shop at <http://localhost:3000/checkout?user=alice> and Flagsmith at
 
 ```bash
 SHOP_ANIMATED_FIXED=1 docker compose up -d --force-recreate shop
-docker compose run --rm guard setup --reset
-docker compose run --rm guard robots
-docker compose run --rm guard watch --once
+docker compose --profile tools run --rm guard setup --reset
+docker compose --profile tools run --rm guard robots
+docker compose --profile tools run --rm guard watch --once
 ```
 
 ## Run it locally (no Docker for the app)
