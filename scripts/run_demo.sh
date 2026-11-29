@@ -58,7 +58,7 @@ traffic() {
 
 # watch --once exits 2 = paused for harm, 0 = rolled out, 1 = no decision yet.
 decide() {
-  local report="$1" attempt rc
+  local attempt rc
   for attempt in 1 2 3; do
     step "Decision (attempt $attempt)"
     set +e
@@ -77,7 +77,7 @@ start_shop 0
 step "Round 1: setup (flag, metrics, experiment)"
 a11y-guard setup --reset
 traffic
-rc=0; decide reports/round1.html || rc=$?
+rc=0; decide || rc=$?
 if [[ $rc -ne 2 ]]; then
   echo "Expected round 1 to pause for harm (exit 2), got $rc." >&2
   exit 1
@@ -90,7 +90,7 @@ start_shop 1
 step "Round 2: setup --reset (serve control, start a new experiment)"
 a11y-guard setup --reset
 traffic
-rc=0; decide reports/round2.html || rc=$?
+rc=0; decide || rc=$?
 if [[ $rc -ne 0 ]]; then
   echo "Round 2 did not reach a decision (exit $rc)." >&2
   exit 1
