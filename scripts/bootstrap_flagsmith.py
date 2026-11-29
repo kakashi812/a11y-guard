@@ -139,7 +139,14 @@ def main() -> None:
     print(f"  status={conn.get('status')}")
 
     print("5. Organisation API key")
-    if not env.get("FLAGSMITH_API_KEY"):
+    existing_key = env.get("FLAGSMITH_API_KEY")
+    if existing_key:
+        # A key in .env may belong to another Flagsmith instance (e.g. after `docker compose down`).
+        probe = requests.get(f"{api}/organisations/", headers={"Authorization": f"Api-Key {existing_key}"}, timeout=30)
+        if probe.status_code >= 400:
+            print(f"  the key in .env does not work here (HTTP {probe.status_code}); creating a new one")
+            existing_key = None
+    if not existing_key:
         key = check(s.post(f"{api}/organisations/{org['id']}/master-api-keys/", json={
             "name": "a11y-guard", "is_admin": True,
         }, timeout=30), "Create API key")
@@ -158,8 +165,8 @@ def main() -> None:
     write_env(env)
 
     print("\nDone. Wrote .env")
-    print(f"  Dashboard: {url}  login {env['FLAGSMITH_ADMIN_EMAIL']} / {env['FLAGSMITH_ADMIN_PASSWORD']}")
-    print(f"  SDK events URL: {url}/api/")
+    print(f"  Dashboard: {write_url}  login {env['FLAGSMITH_ADMIN_EMAIL']} / {env['FLAGSMITH_ADMIN_PASSWORD']}")
+    print(f"  SDK events URL: {write_url}/api/")
 
 
 if __name__ == "__main__":
